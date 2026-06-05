@@ -85,10 +85,6 @@ body::before{
         transform:translateY(-10px);
     }
 
-    100%{
-        transform:translateY(0);
-    }
-
 }
 
 .github-btn{
@@ -270,21 +266,21 @@ body::before{
     position:relative;
     z-index:2;
 
-    padding:35px;
+    padding:25px;
 }
 
 .big-text-content h2{
-    font-size:44px;
+    font-size:36px;
     font-weight:800;
 
-    margin-bottom:16px;
+    margin-bottom:12px;
 
     color:#2456b8;
 }
 
 .big-text-content p{
-    font-size:21px;
-    line-height:1.8;
+    font-size:18px;
+    line-height:1.6;
     font-weight:600;
 
     color:#3568cc;
@@ -311,6 +307,7 @@ body::before{
     border-radius:999px;
 
     overflow:hidden;
+    cursor: pointer;
 }
 
 .image-cloud:first-child{
@@ -327,6 +324,12 @@ body::before{
     transform:rotate(3deg);
 }
 
+.image-cloud a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
 .image-cloud img{
     position:absolute;
 
@@ -340,11 +343,16 @@ body::before{
     border-radius:30px;
 
     z-index:2;
+    transition: opacity 0.2s ease;
+}
+
+.image-cloud:hover img {
+    opacity: 0.85;
 }
 
 .big-text-cloud{
-    width:760px;
-    height:250px;
+    width:580px;
+    height:230px;
 
     left:500px;
     bottom:90px;
@@ -364,6 +372,17 @@ body::before{
     border-radius:45px;
 
     overflow:hidden;
+}
+
+.cloud-wide a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.2s ease;
+}
+
+.cloud-wide a:hover {
+    transform: scale(1.03);
 }
 
 .cloud-wide img{
@@ -460,7 +479,9 @@ body::before{
             <div class="cloud-circle c2"></div>
             <div class="cloud-circle c3"></div>
 
-            <img src="images/image2.png">
+            <a href="https://www.apa.org/topics/social-media-internet/health-advisory-adolescent-social-media-use" target="_blank" rel="noopener noreferrer">
+                <img src="images/image2.png">
+            </a>
 
         </section>
 
@@ -470,7 +491,9 @@ body::before{
             <div class="cloud-circle c2"></div>
             <div class="cloud-circle c3"></div>
 
-            <img src="images/image3.png">
+            <a href="https://www.mayoclinic.org/healthy-lifestyle/tween-and-teen-health/in-depth/teens-and-social-media-use/art-20474437" target="_blank" rel="noopener noreferrer">
+                <img src="images/image3.png">
+            </a>
 
         </section>
 
@@ -497,9 +520,9 @@ body::before{
     </section>
 
     <section class="cloud-wide">
-
-        <img src="images/image.png" alt="Poster Image">
-
+        <a href="https://www.humanetech.com/youth-mental-health" target="_blank" rel="noopener noreferrer">
+            <img src="images/image.png" alt="Poster Image">
+        </a>
     </section>
 
 </div>
