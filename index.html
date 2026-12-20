@@ -1,422 +1,687 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stop Using Social Media</title>
-  <style>
-    *, *::before, *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stop Using Social Media</title>
 
-    html, body {
-      width: 100%;
-      min-height: 100%;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      overflow-x: hidden;
-    }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    body {
-      position: relative;
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.22), transparent 40%),
+:root {
+    --blue: #2456b8;
+    --light-blue: #3568cc;
+    --cloud: #ffffff;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    position: relative;
+    isolation: isolate;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.24), transparent 42%),
         linear-gradient(
-          to bottom,
-          #ffb15e 0%,
-          #ff914d 12%,
-          #ff7a59 22%,
-          #5ca2ff 42%,
-          #2f7fff 72%,
-          #1f5fd1 100%
+            to bottom,
+            #ffb15e 0%,
+            #ff914d 10%,
+            #ff7a59 20%,
+            #5ca2ff 43%,
+            #2f7fff 75%,
+            #1f5fd1 100%
         );
+}
+
+/* Background sparkle effect */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        radial-gradient(circle, rgba(255,255,255,.4) 1px, transparent 1.5px);
+    background-size: 38px 38px;
+    opacity: .45;
+    animation: sparkleMove 30s linear infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes sparkleMove {
+    from { background-position: 0 0; }
+    to { background-position: 38px -38px; }
+}
+
+@keyframes float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -9px; }
+}
+
+/* GitHub button */
+.github-btn {
+    position: fixed;
+    top: 18px;
+    left: 20px;
+    z-index: 20;
+
+    padding: 10px 22px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 999px;
+
+    background: rgba(255,255,255,.13);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: .25s ease;
+}
+
+.github-btn:hover {
+    background: rgba(255,255,255,.28);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(0,0,0,.12);
+}
+
+/* Sun */
+.sun {
+    position: fixed;
+    top: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: clamp(75px, 9vw, 120px);
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        #fffde1 0%,
+        #fff0a5 35%,
+        #ffd54f 65%,
+        #ffad00 100%
+    );
+
+    box-shadow:
+        0 0 40px rgba(255,220,120,.8),
+        0 0 100px rgba(255,180,0,.5),
+        0 0 170px rgba(255,160,0,.25);
+
+    z-index: -1;
+}
+
+/* Main layout */
+.cloud-container {
+    position: relative;
+    width: min(1450px, 100%);
+    height: 100%;
+    margin: auto;
+
+    padding: 105px 35px 75px;
+
+    display: grid;
+    grid-template-columns: 1fr 1.15fr 1fr;
+    grid-template-rows: 1.05fr 1fr 1.35fr;
+    grid-template-areas:
+        "tip-left title tip-right"
+        "images images poster"
+        "images action poster";
+
+    gap: 20px 28px;
+    align-items: center;
+    justify-items: center;
+}
+
+/* Cloud base */
+.cloud-box,
+.image-cloud,
+.cloud-wide {
+    position: relative;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff 0%,
+        #f7fbff 55%,
+        #eaf4ff 100%
+    );
+
+    box-shadow:
+        0 18px 35px rgba(0,0,0,.13),
+        inset 0 3px 8px rgba(255,255,255,.95),
+        inset 0 -4px 10px rgba(110,160,220,.08);
+
+    animation: float 7s ease-in-out infinite;
+}
+
+/* Cloud decorations */
+.cloud-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: inherit;
+    pointer-events: none;
+}
+
+.c1 {
+    width: 60%;
+    height: 85%;
+    left: 5%;
+    top: 10%;
+}
+
+.c2 {
+    width: 70%;
+    height: 100%;
+    left: 20%;
+    top: -25%;
+}
+
+.c3 {
+    width: 60%;
+    height: 85%;
+    right: 5%;
+    top: 10%;
+}
+
+.c4 {
+    width: 42%;
+    height: 60%;
+    left: 50%;
+    top: -8%;
+}
+
+.c5 {
+    width: 38%;
+    height: 50%;
+    right: 18%;
+    top: 28%;
+}
+
+/* Text clouds */
+.cloud-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-radius: 999px;
+    overflow: hidden;
+    padding: 22px;
+}
+
+.cloud-content {
+    position: relative;
+    z-index: 2;
+    max-width: 95%;
+}
+
+.cloud-content h1,
+.cloud-content h2 {
+    color: var(--blue);
+    font-weight: 850;
+    line-height: 1.2;
+}
+
+.cloud-content p {
+    color: var(--light-blue);
+    font-weight: 600;
+    line-height: 1.55;
+}
+
+/* Main title */
+.title-cloud {
+    grid-area: title;
+    width: min(100%, 490px);
+    min-height: 150px;
+    animation-delay: -2s;
+}
+
+.title-cloud h1 {
+    font-size: clamp(25px, 3vw, 39px);
+}
+
+/* Tips */
+.tip-left {
+    grid-area: tip-left;
+    width: min(100%, 310px);
+    min-height: 135px;
+    animation-delay: -1.5s;
+}
+
+.tip-right {
+    grid-area: tip-right;
+    width: min(100%, 310px);
+    min-height: 135px;
+    animation-delay: -3s;
+}
+
+.tip-left p,
+.tip-right p {
+    font-size: clamp(14px, 1.25vw, 17px);
+}
+
+/* Images */
+.image-row {
+    grid-area: images;
+
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+}
+
+.image-cloud {
+    width: min(80%, 420px);
+    height: 43%;
+    min-height: 0;
+    border-radius: 999px;
+    overflow: hidden;
+
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.image-cloud:nth-child(1) {
+    transform: rotate(-2deg);
+    animation-delay: -2.5s;
+}
+
+.image-cloud:nth-child(2) {
+    transform: rotate(2deg);
+    animation-delay: -4s;
+}
+
+.image-cloud:hover {
+    transform: scale(1.035) rotate(0deg);
+    box-shadow: 0 22px 45px rgba(0,0,0,.2);
+}
+
+.image-cloud a {
+    position: absolute;
+    inset: 15px;
+    z-index: 2;
+}
+
+.image-cloud img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 40px;
+    transition: filter .3s ease;
+}
+
+.image-cloud:hover img {
+    filter: brightness(.92);
+}
+
+/* Action cloud */
+.action-cloud {
+    grid-area: action;
+    width: min(100%, 580px);
+    min-height: 155px;
+    animation-delay: -1s;
+}
+
+.action-cloud h2 {
+    font-size: clamp(23px, 2.4vw, 32px);
+    margin-bottom: 9px;
+}
+
+.action-cloud p {
+    font-size: clamp(14px, 1.25vw, 17px);
+}
+
+/* Poster */
+.cloud-wide {
+    grid-area: poster;
+
+    width: min(100%, 290px);
+    height: 100%;
+    max-height: 470px;
+    min-height: 0;
+
+    border-radius: 35px;
+    overflow: hidden;
+
+    animation-delay: -3.5s;
+    transition: transform .3s ease;
+}
+
+.cloud-wide:hover {
+    transform: translateY(-6px) scale(1.02);
+}
+
+.cloud-wide a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.cloud-wide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Grass */
+.grass {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 55px;
+
+    background: linear-gradient(
+        to bottom,
+        #48c956,
+        #279e38
+    );
+
+    box-shadow:
+        inset 0 7px 0 rgba(255,255,255,.17),
+        0 -5px 20px rgba(0,0,0,.08);
+
+    z-index: 10;
+}
+
+/* Smaller screens */
+@media (max-width: 850px) {
+    .cloud-container {
+        padding: 95px 18px 70px;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr .8fr 1.4fr 1fr;
+        grid-template-areas:
+            "title title"
+            "tip-left tip-right"
+            "images poster"
+            "action action";
+        gap: 12px;
     }
 
-    /* Soft sparkle layer */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background-image: radial-gradient(circle, rgba(255, 255, 255, 0.28) 1px, transparent 1px);
-      background-size: 36px 36px;
-      opacity: 0.45;
-      animation: sparkleMove 28s linear infinite;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    @keyframes sparkleMove {
-      from { transform: translateY(0); }
-      to   { transform: translateY(-36px); }
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50%      { transform: translateY(-12px); }
-    }
-
-    /* GitHub button */
-    .github-btn {
-      position: fixed;
-      top: 18px;
-      left: 18px;
-      z-index: 100;
-      padding: 10px 20px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: white;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
-    }
-
-    .github-btn:hover {
-      background: rgba(255, 255, 255, 0.22);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-    }
-
-    .github-btn:focus-visible {
-      outline: 2px solid white;
-      outline-offset: 3px;
-    }
-
-    /* Sun */
-    .sun {
-      position: absolute;
-      top: 48px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 110px;
-      height: 110px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #fff8c7 0%, #ffd54f 42%, #ffb100 100%);
-      box-shadow:
-        0 0 40px rgba(255, 220, 120, 0.75),
-        0 0 100px rgba(255, 180, 0, 0.45),
-        0 0 180px rgba(255, 160, 0, 0.2);
-      z-index: 1;
-    }
-
-    /* Main layout */
-    .scene {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 140px 24px 100px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 28px;
-      justify-items: center;
-    }
-
-    /* Shared cloud styles */
-    .cloud {
-      position: relative;
-      background: linear-gradient(to bottom, #ffffff 0%, #f0f7ff 100%);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.13);
-      animation: float 7s ease-in-out infinite;
-    }
-
-    .cloud:nth-child(2) { animation-delay: -1.4s; }
-    .cloud:nth-child(3) { animation-delay: -2.8s; }
-    .cloud:nth-child(4) { animation-delay: -0.7s; }
-    .cloud:nth-child(5) { animation-delay: -3.5s; }
-    .cloud:nth-child(6) { animation-delay: -2.1s; }
-
-    /* Text clouds */
-    .cloud-text {
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      overflow: hidden;
-    }
-
-    .cloud-text .content {
-      position: relative;
-      z-index: 2;
-      padding: 28px 36px;
-    }
-
-    .cloud-text h2 {
-      font-size: clamp(1.6rem, 4vw, 2.1rem);
-      font-weight: 800;
-      color: #1e4db8;
-      line-height: 1.25;
-      margin-bottom: 10px;
-    }
-
-    .cloud-text p {
-      font-size: clamp(0.95rem, 2.2vw, 1.1rem);
-      font-weight: 600;
-      line-height: 1.55;
-      color: #2f5fc4;
-    }
-
-    /* Decorative circles that form the puffy cloud shape */
-    .cloud-circle {
-      position: absolute;
-      border-radius: 50%;
-      background: inherit;
-      pointer-events: none;
-    }
-
-    .c1 { width: 58%; height: 82%; left: 4%;  top: 12%; }
-    .c2 { width: 68%; height: 95%; left: 18%; top: -22%; }
-    .c3 { width: 58%; height: 82%; right: 4%; top: 12%; }
-    .c4 { width: 40%; height: 55%; left: 48%; top: -6%; }
-    .c5 { width: 36%; height: 48%; right: 16%; top: 26%; }
-
-    /* Specific sizes */
     .title-cloud {
-      width: min(420px, 92vw);
-      min-height: 160px;
+        min-height: 100px;
     }
 
-    .tip-cloud {
-      width: min(280px, 85vw);
-      min-height: 130px;
+    .tip-left,
+    .tip-right {
+        min-height: 100px;
+    }
+
+    .image-row {
+        gap: 12px;
+    }
+
+    .image-cloud {
+        width: 95%;
+        height: 44%;
+    }
+
+    .cloud-wide {
+        max-height: 100%;
+        width: min(100%, 230px);
     }
 
     .action-cloud {
-      width: min(520px, 94vw);
-      min-height: 170px;
+        min-height: 110px;
+    }
+}
+
+/* Phones */
+@media (max-width: 520px) {
+    .cloud-container {
+        padding: 85px 12px 65px;
+        grid-template-rows: .8fr .85fr 1.5fr .8fr;
+        gap: 10px;
     }
 
-    /* Image clouds */
+    .github-btn {
+        top: 12px;
+        left: 12px;
+        padding: 8px 15px;
+        font-size: 12px;
+    }
+
+    .sun {
+        top: 20px;
+    }
+
+    .cloud-box {
+        padding: 12px;
+    }
+
+    .title-cloud {
+        min-height: 85px;
+    }
+
+    .title-cloud h1 {
+        font-size: clamp(20px, 6vw, 29px);
+    }
+
+    .tip-left,
+    .tip-right {
+        min-height: 90px;
+        width: 100%;
+    }
+
+    .tip-left p,
+    .tip-right p {
+        font-size: clamp(11px, 3vw, 14px);
+    }
+
+    .image-row {
+        gap: 10px;
+    }
+
     .image-cloud {
-      width: min(300px, 80vw);
-      height: 175px;
-      border-radius: 999px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.3s ease;
-    }
-
-    .image-cloud:hover {
-      transform: translateY(-6px) scale(1.02);
+        width: 100%;
+        border-radius: 28px;
     }
 
     .image-cloud a {
-      display: block;
-      width: 100%;
-      height: 100%;
-      position: relative;
+        inset: 8px;
     }
 
     .image-cloud img {
-      position: absolute;
-      inset: 16px;
-      width: calc(100% - 32px);
-      height: calc(100% - 32px);
-      object-fit: cover;
-      border-radius: 28px;
-      transition: opacity 0.25s ease;
+        border-radius: 22px;
     }
 
-    .image-cloud:hover img {
-      opacity: 0.88;
+    .cloud-wide {
+        border-radius: 22px;
+        width: 100%;
     }
 
-    /* Tall poster cloud */
-    .poster-cloud {
-      width: min(240px, 70vw);
-      height: 340px;
-      border-radius: 42px;
-      overflow: hidden;
-      transition: transform 0.3s ease;
+    .action-cloud {
+        min-height: 95px;
     }
 
-    .poster-cloud:hover {
-      transform: translateY(-6px) scale(1.03);
+    .action-cloud h2 {
+        font-size: 20px;
     }
 
-    .poster-cloud a {
-      display: block;
-      width: 100%;
-      height: 100%;
+    .action-cloud p {
+        font-size: 12px;
     }
 
-    .poster-cloud img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Layout groups for larger screens */
-    .tips-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 24px;
-      justify-content: center;
-      width: 100%;
-    }
-
-    .images-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 28px;
-      justify-content: center;
-      align-items: center;
-      width: 100%;
-    }
-
-    /* Grass */
     .grass {
-      position: fixed;
-      left: 0;
-      bottom: 0;
-      width: 100%;
-      height: 52px;
-      background: #39b54a;
-      box-shadow: inset 0 8px 0 rgba(255, 255, 255, 0.12);
-      z-index: 3;
+        height: 35px;
+    }
+}
+
+/* Short displays */
+@media (max-height: 650px) {
+    .cloud-container {
+        padding-top: 75px;
+        padding-bottom: 60px;
+        gap: 10px 18px;
     }
 
-    /* Desktop refinements */
-    @media (min-width: 900px) {
-      .scene {
-        padding-top: 120px;
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: auto auto auto;
-        gap: 32px 40px;
-        align-items: start;
-      }
-
-      .title-cloud {
-        grid-column: 1 / -1;
-        justify-self: center;
-      }
-
-      .tips-row {
-        grid-column: 1 / -1;
-      }
-
-      .images-row {
-        grid-column: 1 / -1;
-      }
-
-      .action-cloud {
-        grid-column: 1 / 2;
-      }
-
-      .poster-cloud {
-        grid-column: 2 / 3;
-        justify-self: center;
-      }
+    .title-cloud {
+        min-height: 100px;
     }
 
-    /* Small phones */
-    @media (max-width: 480px) {
-      .scene {
-        padding: 110px 16px 90px;
-        gap: 22px;
-      }
-
-      .cloud-text .content {
-        padding: 22px 24px;
-      }
+    .tip-left,
+    .tip-right {
+        min-height: 100px;
     }
-  </style>
+
+    .action-cloud {
+        min-height: 110px;
+    }
+
+    .grass {
+        height: 35px;
+    }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
 </head>
+
 <body>
 
-  <a class="github-btn" href="https://github.com/Carlos733-ai/Project/" target="_blank" rel="noopener noreferrer">
+<a
+    class="github-btn"
+    href="https://github.com/Carlos733-ai/Project/"
+    target="_blank"
+    rel="noopener noreferrer"
+>
     Code
-  </a>
+</a>
 
-  <div class="sun" aria-hidden="true"></div>
+<div class="sun" aria-hidden="true"></div>
 
-  <main class="scene">
+<main class="cloud-container">
 
-    <!-- Title -->
-    <section class="cloud cloud-text title-cloud">
-      <div class="cloud-circle c1"></div>
-      <div class="cloud-circle c2"></div>
-      <div class="cloud-circle c3"></div>
-      <div class="cloud-circle c4"></div>
-      <div class="cloud-circle c5"></div>
-      <div class="content">
-        <h2>Spend Time Away From Screens</h2>
-      </div>
+    <!-- Main title -->
+    <section class="cloud-box title-cloud">
+        <div class="cloud-circle c1"></div>
+        <div class="cloud-circle c2"></div>
+        <div class="cloud-circle c3"></div>
+        <div class="cloud-circle c4"></div>
+        <div class="cloud-circle c5"></div>
+
+        <div class="cloud-content">
+            <h1>Spend Time Away From Screens</h1>
+        </div>
     </section>
 
-    <!-- Two tip clouds -->
-    <div class="tips-row">
-      <section class="cloud cloud-text tip-cloud">
+    <!-- First tip -->
+    <section class="cloud-box tip-left">
         <div class="cloud-circle c1"></div>
         <div class="cloud-circle c2"></div>
         <div class="cloud-circle c3"></div>
-        <div class="content">
-          <p>Use your phone settings to limit social apps to 30–60 minutes a day.</p>
-        </div>
-      </section>
 
-      <section class="cloud cloud-text tip-cloud">
+        <div class="cloud-content">
+            <p>
+                Use your phone settings to limit social apps to 30–60 minutes a day.
+            </p>
+        </div>
+    </section>
+
+    <!-- Second tip -->
+    <section class="cloud-box tip-right">
         <div class="cloud-circle c1"></div>
         <div class="cloud-circle c2"></div>
         <div class="cloud-circle c3"></div>
-        <div class="content">
-          <p>Set specific no-tech zones such as during family meals.</p>
+
+        <div class="cloud-content">
+            <p>
+                Set specific no-tech zones such as during family meals.
+            </p>
         </div>
-      </section>
+    </section>
+
+    <!-- Images -->
+    <div class="image-row">
+
+        <section class="image-cloud">
+            <a
+                href="https://www.apa.org/topics/social-media-internet/health-advisory-adolescent-social-media-use"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Read the APA social media health advisory"
+            >
+                <img
+                    src="images/image2.png"
+                    alt="APA health advisory on adolescent social media use"
+                >
+            </a>
+        </section>
+
+        <section class="image-cloud">
+            <a
+                href="https://www.mayoclinic.org/healthy-lifestyle/tween-and-teen-health/in-depth/teens-and-social-media-use/art-20474437"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Read the Mayo Clinic article about teens and social media"
+            >
+                <img
+                    src="images/image3.png"
+                    alt="Mayo Clinic article about teens and social media"
+                >
+            </a>
+        </section>
+
     </div>
 
-    <!-- Image clouds -->
-    <div class="images-row">
-      <section class="cloud image-cloud">
+    <!-- Action -->
+    <section class="cloud-box action-cloud">
         <div class="cloud-circle c1"></div>
         <div class="cloud-circle c2"></div>
         <div class="cloud-circle c3"></div>
-        <a href="https://www.apa.org/topics/social-media-internet/health-advisory-adolescent-social-media-use" target="_blank" rel="noopener noreferrer">
-          <img src="images/image2.png" alt="APA health advisory on adolescent social media use">
-        </a>
-      </section>
+        <div class="cloud-circle c4"></div>
+        <div class="cloud-circle c5"></div>
 
-      <section class="cloud image-cloud">
-        <div class="cloud-circle c1"></div>
-        <div class="cloud-circle c2"></div>
-        <div class="cloud-circle c3"></div>
-        <a href="https://www.mayoclinic.org/healthy-lifestyle/tween-and-teen-health/in-depth/teens-and-social-media-use/art-20474437" target="_blank" rel="noopener noreferrer">
-          <img src="images/image3.png" alt="Mayo Clinic article on teens and social media">
-        </a>
-      </section>
-    </div>
-
-    <!-- Action text + poster -->
-    <section class="cloud cloud-text action-cloud">
-      <div class="cloud-circle c1"></div>
-      <div class="cloud-circle c2"></div>
-      <div class="cloud-circle c3"></div>
-      <div class="cloud-circle c4"></div>
-      <div class="cloud-circle c5"></div>
-      <div class="content">
-        <h2>Be Active</h2>
-        <p>Instead of doomscrolling, send a kind message to a friend or comment something supportive.</p>
-      </div>
+        <div class="cloud-content">
+            <h2>Be Active</h2>
+            <p>
+                Instead of doomscrolling, send a kind message to a friend
+                or comment something supportive.
+            </p>
+        </div>
     </section>
 
-    <section class="cloud poster-cloud">
-      <a href="https://www.humanetech.com/youth-mental-health" target="_blank" rel="noopener noreferrer">
-        <img src="images/image.png" alt="Youth mental health poster from Center for Humane Technology">
-      </a>
+    <!-- Poster -->
+    <section class="cloud-wide">
+        <a
+            href="https://www.humanetech.com/youth-mental-health"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Learn about youth mental health"
+        >
+            <img src="images/image.png" alt="Youth mental health poster">
+        </a>
     </section>
 
-  </main>
+</main>
 
-  <div class="grass" aria-hidden="true"></div>
+<div class="grass" aria-hidden="true"></div>
 
 </body>
 </html>
+```
