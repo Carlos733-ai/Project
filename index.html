@@ -1,29 +1,384 @@
-html {
-    width: 100%;
-    height: 100%;
-    overflow: hidden !important;
-    position: fixed;
-    inset: 0;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Look Up: Spend Less Time on Social Media</title>
+<meta name="claude:search" content="An interactive page about cutting back on social media. Drag a slider to see how many waking days a year your daily scrolling adds up to, tick off a seven-item challenge list, and read practical tips with links to the APA, Mayo Clinic and Center for Humane Technology. Sunny sky-and-clouds look.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --sky-top:#ffb15e; --sky-mid:#5ca2ff; --sky-low:#2f7fff;
+  --cloud:#ffffff; --cloud-2:#eaf3ff; --ink:#1e4aa8; --ink-soft:#35539a;
+  --accent:#ff7a59; --accent-ink:#fff; --grass:#2e9c40; --g1:#6fd160; --g2:#46b84f; --sun:#ffd54f;
+  --shadow:0 14px 30px rgba(20,50,120,.18);
 }
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --sky-top:#6a4a8c; --sky-mid:#27407f; --sky-low:#142457;
+    --cloud:#2a3a6e; --cloud-2:#222f5c; --ink:#e8efff; --ink-soft:#b9c8f2;
+    --accent:#ff9a76; --accent-ink:#2a1208; --grass:#1a5a2e; --g1:#2f8049; --g2:#236b3a; --sun:#f3e9b5;
+    --shadow:0 14px 30px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --sky-top:#6a4a8c; --sky-mid:#27407f; --sky-low:#142457;
+  --cloud:#2a3a6e; --cloud-2:#222f5c; --ink:#e8efff; --ink-soft:#b9c8f2;
+  --accent:#ff9a76; --accent-ink:#2a1208; --grass:#1a5a2e; --g1:#2f8049; --g2:#236b3a; --sun:#f3e9b5;
+  --shadow:0 14px 30px rgba(0,0,0,.35);
+}
+*,*::before,*::after{box-sizing:inherit;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{
+  min-height:100vh;font-family:'Nunito',system-ui,sans-serif;font-size:18px;line-height:1.6;color:var(--ink);
+  background:linear-gradient(to bottom,#ffb15e 0,#5ca2ff 520px,#2f7fff 100%) fixed;
+  background-color:#2f7fff;overflow-x:hidden;
+}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,#6a4a8c 0,#27407f 520px,#142457 100%);opacity:0;transition:opacity .9s ease}
+:root[data-theme="dark"] body::before{opacity:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::before{opacity:1}}
+h1,h2,h3{font-family:'Fredoka',system-ui,sans-serif;line-height:1.15;font-weight:600}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.pill{
+  font:700 15px 'Nunito',sans-serif;padding:9px 18px;border-radius:999px;border:0;cursor:pointer;
+  text-decoration:none;color:#fff;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);
+}
+.pill:hover{background:rgba(255,255,255,.34)}
 
-body {
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    overflow: hidden !important;
-    position: fixed;
-    inset: 0;
-    overscroll-behavior: none;
+/* hero */
+.hero{position:relative;padding:40px 0 90px;text-align:center}
+.sun{
+  position:absolute;left:50%;top:var(--sun-y,10px);width:130px;height:130px;margin-left:-65px;border-radius:50%;
+  background:radial-gradient(circle,#fff8c7 0,var(--sun) 50%,#ffb100 100%);
+  box-shadow:0 0 50px rgba(255,220,120,.7),0 0 130px rgba(255,180,0,.45);
+  transition:top .5s ease, filter .5s ease;filter:saturate(var(--sat,1));
 }
+.hero-cloud{
+  position:relative;z-index:2;max-width:640px;margin:200px auto 0;padding:46px 34px 50px;
+  background:var(--cloud);border-radius:120px;box-shadow:var(--shadow);
+}
+.hero-cloud::before,.hero-cloud::after{content:"";position:absolute;background:var(--cloud);border-radius:50%;z-index:-1}
+.hero-cloud::before{width:42%;height:120%;left:12%;top:-45%}
+.hero-cloud::after{width:36%;height:100%;right:14%;top:-30%}
+.hero h1{font-size:clamp(34px,6vw,58px);font-weight:700}
+.hero p{margin:14px auto 24px;max-width:46ch;color:var(--ink-soft);font-weight:600}
+.btn{
+  display:inline-block;padding:14px 28px;border-radius:999px;border:0;cursor:pointer;
+  background:var(--accent);color:var(--accent-ink);font:600 18px 'Fredoka',sans-serif;text-decoration:none;
+  box-shadow:0 6px 0 rgba(0,0,0,.16);transition:transform .15s,box-shadow .15s;
+}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.16)}
+.drift{position:absolute;background:var(--cloud);border-radius:999px;opacity:.9;box-shadow:var(--shadow);animation:drift 40s linear infinite}
+.drift::before{content:"";position:absolute;width:50%;height:160%;left:18%;top:-70%;background:inherit;border-radius:50%}
+.d1{width:150px;height:44px;top:150px;left:-200px}
+.d2{width:210px;height:56px;top:300px;left:-300px;animation-duration:60s;animation-delay:-20s}
+@keyframes drift{to{transform:translateX(calc(100vw + 500px))}}
+.clouds{position:absolute;inset:0;pointer-events:none;transition:transform .9s cubic-bezier(.6,0,.4,1),opacity .9s ease}
+.clouds.away{transform:translateX(70vw);opacity:0}
+.sun{z-index:3;pointer-events:none;transition:top .5s ease,filter .5s ease;transform-origin:65px calc(65px + clamp(520px,60vw,1000px))}
+.sun.setting{animation:sunset 1.1s cubic-bezier(.5,0,.8,.6) forwards}
+.sun.rising{animation:sunrise 1.3s cubic-bezier(.2,.5,.4,1) both}
+@keyframes sunset{to{transform:rotate(100deg)}}
+@keyframes sunrise{from{transform:rotate(-100deg)}to{transform:rotate(0)}}
+.sun::before{content:"";position:absolute;inset:0;border-radius:50%;opacity:0;background:radial-gradient(circle at 30% 28%,rgba(0,0,0,.1) 0 9%,transparent 10%),radial-gradient(circle at 62% 40%,rgba(0,0,0,.09) 0 13%,transparent 14%),radial-gradient(circle at 45% 70%,rgba(0,0,0,.08) 0 10%,transparent 11%),radial-gradient(circle at 70% 72%,rgba(0,0,0,.07) 0 6%,transparent 7%),radial-gradient(circle at 35% 30%,#fbfcff 0,#dfe5f5 60%,#b9c3de 100%)}
+:root[data-theme="dark"] .sun{box-shadow:0 0 40px rgba(200,215,255,.45),0 0 110px rgba(150,175,255,.3)}
+:root[data-theme="dark"] .sun::before{opacity:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sun{box-shadow:0 0 40px rgba(200,215,255,.45),0 0 110px rgba(150,175,255,.3)}:root:not([data-theme="light"]) .sun::before{opacity:1}}
+.stars{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.2s ease .3s}
+:root[data-theme="dark"] .stars{opacity:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stars{opacity:1}}
+.star{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(255,255,255,.8);animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.2}50%{opacity:1}}
+.grass{margin-top:80px;height:100px;line-height:0;overflow:hidden}
+.grass svg{width:100%;height:100%;display:block}
+.blade{transition:fill .9s ease}
+.gl{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite}
+.gl2{animation-duration:7s;animation-delay:-2s}
+.gl3{animation-duration:6s;animation-delay:-4s}
+@keyframes sway{0%,100%{transform:skewX(-1.5deg)}50%{transform:skewX(1.5deg)}}
 
-.cloud-container {
-    width: 100%;
-    height: 100%;
-    max-height: 100%;
-    overflow: hidden;
-}
+section.block{position:relative;margin:70px 0}
+section.block>h2{font-size:clamp(28px,4.4vw,40px);color:#fff;text-align:center;margin-bottom:8px;text-shadow:0 2px 12px rgba(0,0,40,.25)}
+section.block>.lede{color:#fff;text-align:center;max-width:52ch;margin:0 auto 32px;font-weight:600;text-shadow:0 1px 8px rgba(0,0,40,.25)}
+.card{background:var(--cloud);border-radius:44px;box-shadow:var(--shadow);padding:32px}
 
-.grass {
-    position: fixed;
-    bottom: 0;
+/* calculator */
+.calc{max-width:760px;margin:0 auto;text-align:center}
+.calc label{font:600 22px 'Fredoka',sans-serif;display:block;margin-bottom:6px}
+.minutes{font:700 clamp(40px,8vw,64px) 'Fredoka',sans-serif;color:var(--accent)}
+input[type=range]{width:100%;margin:14px 0 4px;accent-color:var(--accent);height:34px;cursor:pointer}
+.scale{display:flex;justify-content:space-between;font-size:14px;color:var(--ink-soft);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:26px}
+.stat{background:var(--cloud-2);border-radius:28px;padding:18px 14px}
+.stat b{display:block;font:700 34px 'Fredoka',sans-serif}
+.stat span{font-size:15px;color:var(--ink-soft);font-weight:600}
+.verdict{margin-top:20px;font-weight:800;min-height:3.2em}
+
+/* tips */
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px}
+.tip{
+  background:var(--cloud);box-shadow:var(--shadow);padding:30px 26px 28px;
 }
+.tip:nth-child(1){border-radius:70px 40px 60px 40px}
+.tip:nth-child(2){border-radius:40px 70px 40px 60px}
+.tip:nth-child(3){border-radius:60px 40px 70px 40px}
+.tip:nth-child(4){border-radius:40px 60px 40px 70px}
+.tip .ico{font-size:34px;display:block;margin-bottom:6px}
+.tip h3{font-size:22px;margin-bottom:6px}
+.tip p{font-size:16px;color:var(--ink-soft);font-weight:600}
+
+/* challenge */
+.challenge{max-width:680px;margin:0 auto}
+.bar{height:16px;border-radius:99px;background:var(--cloud-2);overflow:hidden;margin:6px 0 22px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb100,var(--accent));border-radius:99px;transition:width .4s ease}
+.checks{list-style:none;padding:0;display:grid;gap:10px}
+.checks label{
+  display:flex;gap:14px;align-items:center;padding:14px 18px;border-radius:24px;background:var(--cloud-2);
+  cursor:pointer;font-weight:700;
+}
+.checks label{transition:background-color .9s ease,box-shadow .25s ease,transform .15s ease}
+.checks label:hover{transform:translateX(4px)}
+.checks input{position:absolute;opacity:0;width:1px;height:1px}
+.box{flex:none;width:30px;height:30px;border-radius:50%;border:3px solid var(--ink-soft);position:relative;transition:background-color .25s,border-color .25s,transform .25s}
+.box::after{content:"";position:absolute;left:8px;top:3px;width:8px;height:14px;border:solid var(--accent-ink);border-width:0 3px 3px 0;transform:rotate(45deg) scale(0);transition:transform .25s}
+.checks input:checked+.box{background:var(--accent);border-color:var(--accent);transform:scale(1.1)}
+.checks input:checked+.box::after{transform:rotate(45deg) scale(1)}
+.checks input:focus-visible+.box{outline:3px solid var(--accent);outline-offset:3px}
+.ic{font-size:26px;flex:none}
+.txt{display:flex;flex-direction:column;line-height:1.3}
+.txt small{font-weight:600;font-size:14px;color:var(--ink-soft)}
+.checks input:checked~.txt{opacity:.55}
+.checks input:checked~.txt strong{text-decoration:line-through}
+.checks li.next label{box-shadow:0 0 0 3px var(--accent)}
+.done{margin-top:18px;font:600 22px 'Fredoka',sans-serif;text-align:center;min-height:1.4em}
+.reset{display:block;margin:14px auto 0;background:none;border:0;color:var(--ink-soft);font:700 15px 'Nunito',sans-serif;text-decoration:underline;cursor:pointer}
+
+/* sources */
+.sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.sources a{
+  display:block;text-decoration:none;background:var(--cloud);border-radius:36px;padding:24px;box-shadow:var(--shadow);
+  transition:transform .2s;
+}
+.sources a:hover{transform:translateY(-4px)}
+.sources strong{font:600 20px 'Fredoka',sans-serif;display:block}
+.sources span{font-size:15px;color:var(--ink-soft);font-weight:600}
+
+footer{margin-top:0;background:var(--grass);padding:26px 20px calc(26px + env(safe-area-inset-bottom,0px));text-align:center;color:#fff;font-weight:700}
+footer a{margin-left:6px}
+body,.card,.tip,.stat,.sources a,.hero-cloud,.hero-cloud::before,.hero-cloud::after,.drift,.drift::before,.bar,.pill,footer{transition:background-color .9s ease,color .9s ease,box-shadow .9s ease,transform .2s ease}
+.hero-cloud{transition:background-color .9s ease,color .9s ease,box-shadow .9s ease,transform .9s cubic-bezier(.6,0,.4,1),opacity .9s ease}
+.hero-cloud.away{transform:translateX(-120vw);opacity:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:560px){.hero-cloud{border-radius:70px;padding:40px 22px}.card{padding:24px 18px;border-radius:34px}}
+</style>
+</head>
+<body>
+<div class="stars" id="stars" aria-hidden="true"></div>
+<div class="wrap">
+  <div class="topbar">
+    <a class="pill" href="https://github.com/Carlos733-ai/Project/" target="_blank" rel="noopener noreferrer">Code</a>
+    <button class="pill" id="theme" type="button" aria-label="Switch between day and night">Night mode</button>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="clouds" id="clouds" aria-hidden="true">
+    <div class="drift d1"></div>
+    <div class="drift d2"></div>
+  </div>
+  <div class="sun" id="sun" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-cloud">
+      <h1>Look up from the screen</h1>
+      <p>Social media is built to keep you scrolling. A few small changes give you hours of your day back.</p>
+      <a class="btn" href="#calc">See what scrolling costs you</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="block" id="calc">
+    <h2>How much sky are you missing?</h2>
+    <p class="lede">Drag the slider to your daily social media time. The sun sets as the number grows.</p>
+    <div class="card calc">
+      <label for="mins">Minutes on social apps per day</label>
+      <div class="minutes" id="minOut" aria-live="polite">180 min</div>
+      <input type="range" id="mins" min="0" max="600" step="15" value="180">
+      <div class="scale"><span>0</span><span>2.5 hrs</span><span>5 hrs</span><span>10 hrs</span></div>
+      <div class="stats">
+        <div class="stat"><b id="sHours">0</b><span>hours a year</span></div>
+        <div class="stat"><b id="sDays">0</b><span>full waking days a year</span></div>
+        <div class="stat"><b id="sLife">0</b><span>waking years over 50 years</span></div>
+      </div>
+      <p class="verdict" id="verdict"></p>
+    </div>
+  </section>
+
+  <section class="block" id="tips">
+    <h2>Four easy ways to start</h2>
+    <p class="lede">Pick one. You don’t need a perfect plan.</p>
+    <div class="tips">
+      <article class="tip"><span class="ico" aria-hidden="true">⏱️</span><h3>Set a daily limit</h3><p>Use your phone’s screen time settings to cap social apps at 30 to 60 minutes a day.</p></article>
+      <article class="tip"><span class="ico" aria-hidden="true">🍽️</span><h3>Make no-phone zones</h3><p>Keep screens away during family meals and in the bedroom at night.</p></article>
+      <article class="tip"><span class="ico" aria-hidden="true">💬</span><h3>Be active, not passive</h3><p>Instead of doomscrolling, send a kind message to a friend or leave a supportive comment.</p></article>
+      <article class="tip"><span class="ico" aria-hidden="true">🔕</span><h3>Mute the pings</h3><p>Turn off non-essential notifications so you choose when to check, not the app.</p></article>
+    </div>
+  </section>
+
+  <section class="block" id="challenge">
+    <h2>Try the 7-day challenge</h2>
+    <p class="lede">Tick each one off as you go. Your progress is saved in this browser.</p>
+    <div class="card challenge">
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="bar"><i id="fill"></i></div>
+      <ul class="checks" id="checks"></ul>
+      <div class="done" id="done" aria-live="polite"></div>
+      <button class="reset" id="reset" type="button">Start over</button>
+    </div>
+  </section>
+
+  <section class="block" id="sources">
+    <h2>Read more</h2>
+    <p class="lede">Advice from health and technology experts.</p>
+    <div class="sources">
+      <a href="https://www.apa.org/topics/social-media-internet/health-advisory-adolescent-social-media-use" target="_blank" rel="noopener noreferrer"><strong>American Psychological Association</strong><span>Health advisory on adolescent social media use</span></a>
+      <a href="https://www.mayoclinic.org/healthy-lifestyle/tween-and-teen-health/in-depth/teens-and-social-media-use/art-20474437" target="_blank" rel="noopener noreferrer"><strong>Mayo Clinic</strong><span>Teens and social media use: what parents and teens can do</span></a>
+      <a href="https://www.humanetech.com/youth-mental-health" target="_blank" rel="noopener noreferrer"><strong>Center for Humane Technology</strong><span>Youth mental health and technology design</span></a>
+    </div>
+  </section>
+</main>
+
+<div class="grass" id="grass" aria-hidden="true"></div>
+<footer>Made to get you outside. <a href="#top">Back to top</a></footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var root=document.documentElement;
+
+  /* theme */
+  var themeBtn=$('theme');
+  function isDark(){
+    var t=root.getAttribute('data-theme');
+    return t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function paintTheme(){themeBtn.textContent=isDark()?'Day mode':'Night mode'}
+  var clouds=$('clouds'), hc=document.querySelector('.hero-cloud'), busy=false;
+  themeBtn.addEventListener('click',function(){
+    if(busy) return; busy=true;
+    clouds.classList.add('away');hc.classList.add('away');
+    var sun=$('sun');
+    sun.classList.remove('rising');sun.classList.add('setting');
+    setTimeout(function(){
+      root.setAttribute('data-theme',isDark()?'light':'dark');paintTheme();
+      sun.classList.remove('setting');sun.classList.add('rising');
+    },1100);
+    setTimeout(function(){clouds.classList.remove('away');hc.classList.remove('away')},1500);
+    setTimeout(function(){sun.classList.remove('rising');busy=false},2400);
+  });
+  paintTheme();
+
+  /* stars */
+  var sl=$('stars');
+  for(var i=0;i<110;i++){
+    var s=document.createElement('i');s.className='star';
+    var z=1+Math.random()*2.2;
+    s.style.cssText='left:'+(Math.random()*100)+'%;top:'+(Math.random()*80)+'%;width:'+z+'px;height:'+z+'px;animation-delay:-'+(Math.random()*4)+'s;animation-duration:'+(2+Math.random()*3)+'s';
+    sl.appendChild(s);
+  }
+
+  /* grass */
+  (function(){
+    var W=1600,H=120,NS='http://www.w3.org/2000/svg';
+    var svg=document.createElementNS(NS,'svg');
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('preserveAspectRatio','xMidYMax slice');
+    var layers=[{c:'var(--g1)',n:260,min:60,max:105,cls:'gl'},{c:'var(--g2)',n:260,min:40,max:80,cls:'gl gl2'},{c:'var(--grass)',n:240,min:22,max:55,cls:'gl gl3'}];
+    layers.forEach(function(L,li){
+      var g=document.createElementNS(NS,'g');g.setAttribute('class',L.cls);
+      var d='';
+      for(var i=0;i<L.n;i++){
+        var x=Math.random()*W,h=L.min+Math.random()*(L.max-L.min),w=3+Math.random()*4,lean=(Math.random()-.5)*30;
+        d+='M'+(x-w).toFixed(1)+' '+H+' Q'+(x-w/2+lean/2).toFixed(1)+' '+(H-h*.6).toFixed(1)+' '+(x+lean).toFixed(1)+' '+(H-h).toFixed(1)+' Q'+(x+w/2+lean/2).toFixed(1)+' '+(H-h*.55).toFixed(1)+' '+(x+w).toFixed(1)+' '+H+'Z';
+      }
+      if(li===2) d+='M0 '+H+' V'+(H-8)+' H'+W+' V'+H+'Z';
+      var p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('class','blade');p.style.fill=L.c;
+      g.appendChild(p);svg.appendChild(g);
+    });
+    $('grass').appendChild(svg);
+  })();
+
+  /* calculator */
+  var mins=$('mins');
+  function fmt(n){return n.toLocaleString('en-US',{maximumFractionDigits:1})}
+  function calc(){
+    var m=+mins.value, hrs=m*365/60, days=hrs/16, life=days*50/365;
+    var h=Math.floor(m/60), r=m%60;
+    $('minOut').textContent=m<60?m+' min':(h+' hr'+(r?' '+r+' min':''));
+    $('sHours').textContent=fmt(Math.round(hrs));
+    $('sDays').textContent=fmt(Math.round(days*10)/10);
+    $('sLife').textContent=fmt(Math.round(life*10)/10);
+    var p=m/600;
+    root.style.setProperty('--sun-y',(10+p*150)+'px');
+    root.style.setProperty('--sat',(1-p*0.4).toFixed(2));
+    var v;
+    if(m===0) v='Zero minutes. The whole sky is yours.';
+    else if(m<=60) v='Nice. That’s within the 30 to 60 minute range many guides suggest.';
+    else if(m<=180) v='Moderate. Try trimming 30 minutes and see what you do with it.';
+    else v='That’s a lot of daylight. Pick one tip below and start with just one change.';
+    $('verdict').textContent=v;
+  }
+  mins.addEventListener('input',calc);
+  calc();
+
+  /* challenge */
+  var items=[
+    {e:'🔕',t:'Turn off extra notifications',h:'Keep only calls and messages from people you know.'},
+    {e:'⏱️',t:'Set a limit on your top app',h:'Settings > Screen Time. Start at 60 minutes.'},
+    {e:'🍽️',t:'Have one phone-free meal',h:'Phones go in another room until you finish eating.'},
+    {e:'💬',t:'Send one kind message',h:'Tell a friend something you appreciate about them.'},
+    {e:'🌳',t:'Spend 30 minutes outside',h:'No phone, or keep it in your bag.'},
+    {e:'🛏️',t:'Charge your phone outside the bedroom',h:'Use a normal alarm clock instead.'},
+    {e:'🗑️',t:'Delete one app you open out of habit',h:'You can always reinstall it later.'}
+  ];
+  var KEY='lookup-challenge';
+  var state=items.map(function(){return false});
+  try{var s=JSON.parse(localStorage.getItem(KEY)||'null'); if(Array.isArray(s)&&s.length===items.length) state=s}catch(e){}
+  var list=$('checks');
+  items.forEach(function(it,i){
+    var li=document.createElement('li');
+    var lab=document.createElement('label');
+    var cb=document.createElement('input');cb.type='checkbox';cb.checked=state[i];
+    var box=document.createElement('span');box.className='box';
+    var ic=document.createElement('span');ic.className='ic';ic.textContent=it.e;ic.setAttribute('aria-hidden','true');
+    var tx=document.createElement('span');tx.className='txt';
+    var st=document.createElement('strong');st.textContent=it.t;
+    var sm=document.createElement('small');sm.textContent=it.h;
+    tx.appendChild(st);tx.appendChild(sm);
+    cb.addEventListener('change',function(){state[i]=cb.checked;save();paint()});
+    lab.appendChild(cb);lab.appendChild(box);lab.appendChild(ic);lab.appendChild(tx);li.appendChild(lab);list.appendChild(li);
+  });
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+  function paint(){
+    var n=state.filter(Boolean).length;
+    $('fill').style.width=(n/items.length*100)+'%';
+    $('bar').setAttribute('aria-valuenow',n);
+    var msgs=['Start with the first one. It takes two minutes.','1 down. Nice start.','2 down. You’re building a habit.','3 down. Keep going.','4 down. Over halfway there.','5 down. Just two left.','6 down. One more to go!','All done! Go enjoy the sunshine. ☀️'];
+    $('done').textContent=n+' of '+items.length+' done. '+msgs[Math.min(n,msgs.length-1)];
+    var first=state.indexOf(false);
+    list.querySelectorAll('li').forEach(function(li,i){li.classList.toggle('next',i===first)});
+  }
+  $('reset').addEventListener('click',function(){
+    state=items.map(function(){return false});
+    list.querySelectorAll('input').forEach(function(c){c.checked=false});
+    save();paint();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
