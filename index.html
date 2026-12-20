@@ -112,8 +112,14 @@ section.block>.lede{color:#fff;text-align:center;max-width:52ch;margin:0 auto 32
 .calc{max-width:760px;margin:0 auto;text-align:center}
 .calc label{font:600 22px 'Fredoka',sans-serif;display:block;margin-bottom:6px}
 .minutes{font:700 clamp(40px,8vw,64px) 'Fredoka',sans-serif;color:var(--accent)}
-input[type=range]{width:100%;margin:14px 0 4px;accent-color:var(--accent);height:34px;cursor:pointer}
-.scale{display:flex;justify-content:space-between;font-size:14px;color:var(--ink-soft);font-weight:700}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;width:100%;height:34px;margin:14px 0 4px;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:99px;background:linear-gradient(to right,var(--accent) calc(14px + (100% - 28px)*var(--p,.3)),var(--cloud-2) calc(14px + (100% - 28px)*var(--p,.3)))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:var(--accent);border:4px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+input[type=range]::-moz-range-track{height:12px;border-radius:99px;background:var(--cloud-2)}
+input[type=range]::-moz-range-progress{height:12px;border-radius:99px;background:var(--accent)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--accent);border:4px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.scale{position:relative;height:1.6em;font-size:14px;color:var(--ink-soft);font-weight:700}
+.scale span{position:absolute;top:0;left:calc(14px + (100% - 28px)*var(--p));transform:translateX(-50%);white-space:nowrap}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:26px}
 .stat{background:var(--cloud-2);border-radius:28px;padding:18px 14px}
 .stat b{display:block;font:700 34px 'Fredoka',sans-serif}
@@ -210,7 +216,7 @@ body,.card,.tip,.stat,.sources a,.hero-cloud,.hero-cloud::before,.hero-cloud::af
       <label for="mins">Minutes on social apps per day</label>
       <div class="minutes" id="minOut" aria-live="polite">180 min</div>
       <input type="range" id="mins" min="0" max="600" step="15" value="180">
-      <div class="scale"><span>0</span><span>2.5 hrs</span><span>5 hrs</span><span>10 hrs</span></div>
+      <div class="scale" aria-hidden="true"><span style="--p:0">0</span><span style="--p:.25">2.5 hrs</span><span style="--p:.5">5 hrs</span><span style="--p:.75">7.5 hrs</span><span style="--p:1">10 hrs</span></div>
       <div class="stats">
         <div class="stat"><b id="sHours">0</b><span>hours a year</span></div>
         <div class="stat"><b id="sDays">0</b><span>full waking days a year</span></div>
@@ -323,6 +329,7 @@ body,.card,.tip,.stat,.sources a,.hero-cloud,.hero-cloud::before,.hero-cloud::af
     $('sDays').textContent=fmt(Math.round(days*10)/10);
     $('sLife').textContent=fmt(Math.round(life*10)/10);
     var p=m/600;
+    mins.style.setProperty('--p',p);
     root.style.setProperty('--sun-y',(10+p*150)+'px');
     root.style.setProperty('--sat',(1-p*0.4).toFixed(2));
     var v;
